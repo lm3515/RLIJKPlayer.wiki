@@ -1,12 +1,6 @@
 IJKMediaPlayback
 
-IJKMediaPlayback是暴露给第三方使用的类，在此类中添加了两个方法：
-
-
-// 截图
-- (UIImage *)thumbnailImageAtCurrentTime;
-
-
+IJKMediaPlayback是暴露给第三方使用的类，在此类中添加了：
 
 /**
  *  录制视频（只能录制RTSP流）格式mov
@@ -16,27 +10,6 @@ IJKMediaPlayback是暴露给第三方使用的类，在此类中添加了两个�
  *  @param bStop            是否开始录制（NO开始， YES结束）
  *  @return int             返回-1，录制失败， 0为正常
  */
-- (int)rtsp2mov:(NSString *)streamURL storageFilePath:(NSString *)filePath isStop:(BOOL)bStop;
-
-这个两个方法是结合电视宝的需求而编写的
-
-IJKMediaPlayer ios集成了3个视频播放框架，分别是IJKAVMoviePlayerController、IJKMPMoviePlayerController、IJKFFMoviePlayerController
-
-电视宝（直播）使用了IJKFFMoviePlayerController，所以上面两个API（截图、录制视频）在IJKFFMoviePlayerController有做具体实现
-
-//截图
-- (UIImage *)thumbnailImageAtCurrentTime
-{
-    if ([_view isKindOfClass:[IJKSDLGLView class]]) {
-        IJKSDLGLView *glView = (IJKSDLGLView *)_view;
-        return [glView snapshot];
-    }
-
-    return nil;
-}
-
-
-#pragma --mark  录制视频（只能录制RTSP流）格式mov
 - (int)rtsp2mov:(NSString *)streamURL storageFilePath:(NSString *)filePath isStop:(BOOL)bStop {
     // 输入
     AVStream *i_video_stream = NULL;        //视频
